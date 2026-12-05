@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Crowdmark Participant Tools",
+  "version": "2.0.0",
+  "description": "Read participant IDs from Crowdmark booklets, search students, and copy quoted CSV.",
+  "icons": {
+    "16": "icons/participant-id.svg",
+    "32": "icons/participant-id.svg",
+    "48": "icons/participant-id.svg",
+    "96": "icons/participant-id.svg"
+  },
+  "permissions": ["activeTab", "storage", "clipboardWrite"],
+  "host_permissions": [
+    "https://app.crowdmark.com/*",
+    "https://assets.crowdmark.com/*"
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://app.crowdmark.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Open Crowdmark Participant Tools",
+    "default_icon": "icons/participant-id.svg"
+  },
+  "sidebar_action": {
+    "default_title": "Crowdmark Participant Tools",
+    "default_panel": "sidebar.html",
+    "open_at_install": false
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "crowdmark-participant-tools@example.local",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; worker-src 'self'"
+  }
+}
